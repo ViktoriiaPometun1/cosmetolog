@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Косметолог — Viktoriia Pometun</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1320;
+      --accent:#f9a8d4;
+      --muted:#94a3b8;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, sans-serif; margin:0; background:linear-gradient(180deg,var(--bg) 0%, #071028 100%); color:#e6eef8; -webkit-font-smoothing:antialiased; scroll-behavior: smooth;}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:1000;}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#fdf0f6 0%, #fbcfe8 100%);display:flex;align-items:center;justify-content:center;color:#111;font-weight:800;font-size:18px}
+    nav a{color:var(--muted);text-decoration:none;margin:0 10px;font-weight:500;transition:color 0.3s ease}
+    nav a:hover{color:#fff}
+
+    section{opacity:0; transform: translateY(20px); transition: all 0.8s ease-in-out;}
+    section.visible{opacity:1; transform: translateY(0);}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:18px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:18px;box-shadow:0 8px 30px rgba(2,6,23,0.6); transition: transform 0.4s ease;}
+    .hero-card:hover{transform: translateY(-5px);}
+    h1{font-size:36px;margin:0 0 10px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:600;transition: transform 0.3s ease;}
+    .btn:hover{transform: scale(1.05);}
+    .btn-primary{background:linear-gradient(90deg,#ff7ab6,#ffb3d6);color:#111}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+    .card{background:var(--card);padding:14px;border-radius:12px;transition: transform 0.3s ease, box-shadow 0.3s ease;}
+    .card:hover{transform: translateY(-5px); box-shadow:0 8px 24px rgba(0,0,0,0.5);}
+    .desc{color:var(--muted);margin-top:6px;font-size:14px}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:10px;transition:transform 0.3s ease}
+    .gallery img:hover{transform:scale(1.05)}
+
+    .random-gallery{display:grid;grid-template-columns:repeat(auto-fit, minmax(180px,1fr));gap:12px;margin-top:12px}
+    .random-gallery img{width:100%;height:180px;object-fit:cover;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.3);transition:transform 0.3s ease}
+    .random-gallery img:hover{transform:scale(1.05)}
+
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:22px}
+    .contact-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:12px;transition: transform 0.3s ease;}
+    .contact-card:hover{transform: translateY(-3px);}
+    label{display:block;margin:8px 0 6px;color:var(--muted);font-size:14px}
+    input, textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;transition: border 0.3s ease;}
+    input:focus, textarea:focus{border-color:var(--accent);outline:none;}
+    textarea{min-height:120px;resize:vertical}
+    .form-buttons{margin-top:10px;display:flex;gap:10px}
+
+    footer{margin-top:34px;padding:18px;color:var(--muted);font-size:14px;text-align:center}
+    .credit{margin-top:8px;color:var(--muted);font-size:13px}
+    .profile-card img{width:100%;height:260px;object-fit:cover;border-radius:12px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,0.4); transition: transform 0.3s ease;}
+    .profile-card img:hover{transform: scale(1.03);}
+
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){h1{font-size:28px}.gallery img,.random-gallery img{height:120px}.logo{width:48px;height:48px}nav{display:none}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">VP</div>
+        <div>
+          <div style="font-weight:700">Viktoriia Pometun</div>
+          <div style="font-size:13px;color:var(--muted)">Косметолог • Догляд за шкірою</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Послуги</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#about">Про мене</a>
+        <a href="#contact">Контакти</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Професійний догляд за шкірою</h1>
+        <p class="lead">Натуральні процедури, індивідуальний підхід та видимий результат — для шкіри, яка сяє здоров’ям.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="tel:+380973310071">Запис по телефону</a>
+          <a class="btn btn-ghost" href="#contact">Онлайн-запис</a>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <strong>Консультація</strong>
+            <div class="desc">Індивідуальна діагностика шкіри</div>
+          </div>
+          <div class="card">
+            <strong>Терапії</strong>
+            <div class="desc">Процедури для обличчя та відновлення</div>
+          </div>
+          <div class="card">
+            <strong>Домашній догляд</strong>
+            <div class="desc">Підбір засобів за типом шкіри</div>
+          </div>
+        </div>
+      </div>
+      <aside>
+        <div class="card profile-card">
+          <img src="https://picsum.photos/400/400?random=1" alt="Профіль косметолога">
+          <div style="font-weight:700">Viktoriia Pometun</div>
+          <div style="color:var(--muted);font-size:14px">Сертифікований косметолог</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="services">
+      <div style="font-weight:700;font-size:20px">Популярні послуги та ціни</div>
+      <div style="color:var(--muted);margin-top:8px">Всі ціни вказані в гривнях (UAH, ₴)</div>
+      <div class="gallery" id="gallery">
+        <div class="card"><strong>Консультація по діагностиці</strong><div class="desc">₴300</div></div>
+        <div class="card"><strong>Базова процедура догляду</strong><div class="desc">₴900</div></div>
+        <div class="card"><strong>Глибоке відновлення</strong><div class="desc">₴1600</div></div>
+      </div>
+      <div class="random-gallery" id="random-gallery"></div>
+    </section>
+
+    <section class="two-col" id="about">
+      <div>
+        <div style="font-weight:700;font-size:20px">Про спеціаліста</div>
+        <div style="color:var(--muted);margin-top:8px">Вітаю! Я — Viktoriia, практикуючий косметолог з досвідом роботи. Моя мета — допомогти шкірі відновити здоров’я та сяйво за допомогою перевірених методик і персоналізованого підходу.</div>
+        <div style="margin-top:14px">
+          <h3 style="margin:0 0 8px">Чому обирають мене</h3>
+          <ul style="color:var(--muted);line-height:1.7">
+            <li>Індивідуальна діагностика та план процедур</li>
+            <li>Сучасні сертифіковані препарати</li>
+            <li>Затишна атмосфера та увага до деталей</li>
+          </ul>
+        </div>
+      </div>
+      <div class="contact-card" id="contact">
+        <div style="font-weight:700;font-size:16px;margin-bottom:6px">Записатися на прийом</div>
+        <form action="https://formspree.io/f/mwpgeabl" method="POST">
+          <label for="name">Ім’я</label>
+          <input id="name" name="name" placeholder="Ваше ім'я" required>
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" placeholder="+380..." required>
+          <label for="message">Коротко про запит</label>
+          <textarea id="message" name="message" placeholder="Що хочете покращити?"></textarea>
+          <div class="form-buttons">
+            <button class="btn btn-primary" type="submit">Відправити</button>
+            <a class="btn btn-ghost" href="mailto:pooooomvik@gmail.com">Написати на e-mail</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div>Адреса: вул. Прикладна 12, місто</div>
+      <div>Телефон: +380 97 331 00 71</div>
+      <div class="credit">Створила Viktoriia Pometun</div>
+    </footer>
+  </div>
+
+  <script>
+    const gallery = document.getElementById('random-gallery');
+    const randomImages = [
+      'https://picsum.photos/800/600?random=2',
+      'https://picsum.photos/800/600?random=3',
+      'https://picsum.photos/800/600?random=4',
+      'https://picsum.photos/800/600?random=5',
+      'https://picsum.photos/800/600?random=6',
+      'https://picsum.photos/800/600?random=7'
+    ];
+    for (let i = 0; i < 6; i++) {
+      const img = document.createElement('img');
+      img.src = randomImages[Math.floor(Math.random() * randomImages.length)];
+      img.alt = 'random';
+      gallery.appendChild(img);
+    }
+
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {threshold:0.1});
+    sections.forEach(section=>observer.observe(section));
+  </script>
+</body>
+</html>
